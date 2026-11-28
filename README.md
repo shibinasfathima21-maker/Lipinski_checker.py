@@ -10,5 +10,3 @@ Rules:
 
 Tested: Ethanol, Aspirin, Paracetamol - All Pass
 Built with RDKit in Python.
-tpsa = Descriptors.TPSA(mol)
-print(f"  TPSA: {tpsa:.1f} - Pass? {tpsa < 140}")
