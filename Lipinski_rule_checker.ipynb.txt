@@ -1,0 +1,211 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "source": [
+        "!pip install rdkit"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "elmKYg8wfL2z",
+        "outputId": "623a1e3f-abf5-463c-dbcc-1231e86e3c88"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Collecting rdkit\n",
+            "  Downloading rdkit-2026.9.2-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (3.8 kB)\n",
+            "Requirement already satisfied: numpy in /usr/local/lib/python3.13/dist-packages (from rdkit) (2.4.6)\n",
+            "Requirement already satisfied: Pillow in /usr/local/lib/python3.13/dist-packages (from rdkit) (11.3.0)\n",
+            "Downloading rdkit-2026.9.2-cp313-cp313-manylinux_2_28_x86_64.whl (29.5 MB)\n",
+            "\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m29.5/29.5 MB\u001b[0m \u001b[31m42.1 MB/s\u001b[0m  \u001b[33m0:00:00\u001b[0m\n",
+            "\u001b[?25hInstalling collected packages: rdkit\n",
+            "Successfully installed rdkit-2026.9.2\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from rdkit import Chem\n",
+        "from rdkit.Chem import Crippen\n",
+        "\n",
+        "#Ethanol - likes water\n",
+        "mol1 = Chem.MolFromSmiles(\"CCO\")\n",
+        "print(\"Ethanol logP:\", Crippen.MolLogP(mol1))\n",
+        "\n",
+        "#Benzene - likes oil\n",
+        "mol2 = Chem.MolFromSmiles(\"c1ccccc1\")\n",
+        "print(\"Benzene logP:\", Crippen.MolLogP(mol2))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "J2tGAiPBfbcH",
+        "outputId": "8c31d5a6-922c-4e09-b3a2-0ba1b62a231f"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Ethanol logP: -0.0014000000000000123\n",
+            "Benzene logP: 1.6866\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from rdkit import Chem\n",
+        "from rdkit.Chem import Crippen\n",
+        "\n",
+        "# Ethanol - likes water\n",
+        "mol1 = Chem.MolFromSmiles(\"CCO\")\n",
+        "print(\"Ethanol LogP:\", Crippen.MolLogP(mol1))\n",
+        "\n",
+        "# Benzene - likes oil\n",
+        "mol2 = Chem.MolFromSmiles(\"c1ccccc1\")\n",
+        "print(\"Benzene LogP:\", Crippen.MolLogP(mol2))\n",
+        "\n",
+        "#Aspirin - likes\n",
+        "mol3 = Chem.MolFromSmiles(\"CC(=O)OC1=CC=CC=C1C(=O)O\")\n",
+        "print(\"Aspirin logP:\" ,Crippen.MolLogP(mol3))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "-wCYa01bhLv-",
+        "outputId": "bd588d29-7777-4845-e8ae-e1ed36cbc5be"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Ethanol LogP: -0.0014000000000000123\n",
+            "Benzene LogP: 1.6866\n",
+            "Aspirin logP: 1.3101\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "mol3 = Chem.MolFromSmiles(\"CC(=O)OC1=CC=CC=C1C(=O)O\")\n",
+        "print(\"Aspirin LogP:\", Crippen.MolLogP(mol3))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "84ugTyLoi4CF",
+        "outputId": "1657d98d-17b2-4200-a24a-48d7c025630e"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Aspirin LogP: 1.3101\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "u4DYvZZxmoUF"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from rdkit import Chem\n",
+        "from rdkit.Chem import Descriptors, Crippen, Lipinski\n",
+        "\n",
+        "def check_drug(smiles, name):\n",
+        "  mol = Chem.MolFromSmiles(smiles)\n",
+        "  mw = Descriptors.MolWt(mol)\n",
+        "  logp = Crippen.MolLogP(mol)\n",
+        "  hbd = Lipinski.NumHAcceptors(mol)\n",
+        "  hba = Lipinski.NumHDonors(mol)\n",
+        "\n",
+        "  print(f\"\\n{name}\")\n",
+        "  print(f\" MolWt: {mw:.1f} - pass? {mw < 500}\")\n",
+        "  print(f\" logP: {logp:.2f} - pass? {logp < 5}\")\n",
+        "  print(f\" H-Donor: {hba} - pass? {hba < 5}\")\n",
+        "  print(f\" H-Acceptor: {hbd} - pass? {hbd < 10}\")\n",
+        "\n",
+        "# Test 3 drugs I know\n",
+        "check_drug(\"CCO\", \"Ethanol\")\n",
+        "check_drug(\"CC(=O)OC1=CC=CC=C1C(=O)O\", \"Aspirin\")\n",
+        "check_drug(\"CC(=O)NC1=CC=C(O)C=C1\", \"Paracetamol\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MEdqj69MmqMw",
+        "outputId": "02fdc10d-fdb4-4f48-c651-b6fbb38e4675"
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "Ethanol\n",
+            " MolWt: 46.1 - pass? True\n",
+            " logP: -0.00 - pass? True\n",
+            " H-Donor: 1 - pass? True\n",
+            " H-Acceptor: 1 - pass? True\n",
+            "\n",
+            "Aspirin\n",
+            " MolWt: 180.2 - pass? True\n",
+            " logP: 1.31 - pass? True\n",
+            " H-Donor: 1 - pass? True\n",
+            " H-Acceptor: 3 - pass? True\n",
+            "\n",
+            "Paracetamol\n",
+            " MolWt: 151.2 - pass? True\n",
+            " logP: 1.35 - pass? True\n",
+            " H-Donor: 2 - pass? True\n",
+            " H-Acceptor: 2 - pass? True\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
